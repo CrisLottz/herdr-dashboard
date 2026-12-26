@@ -1,6 +1,42 @@
-# herdr-dashboard
+<p align="center">
+  <img src="docs/brand/herdr-dashboard_logo_512.png" alt="The herdr-dashboard logo: a striped gauge whose needle turns on an eye" width="140">
+</p>
 
-[English](#herdr-dashboard) · [Español](#español)
+<h1 align="center">herdr-dashboard</h1>
+
+<p align="center">
+  <b>A live sidebar for <a href="https://herdr.dev">Herdr</a>.</b><br>
+  What every agent costs your machine, which dev servers are listening<br>
+  and which git worktrees are in use, without leaving the terminal.
+</p>
+
+<p align="center">
+  <a href="CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2FCrisLottz%2Fherdr-dashboard%2Fmain%2Fherdr-plugin.toml&query=%24.version&prefix=v&label=version&style=flat-square&color=8C1D33"></a>
+  <a href="https://github.com/CrisLottz/herdr-dashboard/actions/workflows/tests.yml"><img alt="Checks" src="https://img.shields.io/github/actions/workflow/status/CrisLottz/herdr-dashboard/tests.yml?branch=main&label=checks&style=flat-square"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/CrisLottz/herdr-dashboard?label=license&style=flat-square&color=8C1D33"></a>
+  <a href="https://herdr.dev"><img alt="Herdr: 0.9.5+" src="https://img.shields.io/badge/Herdr-0.9.5%2B-8C1D33?style=flat-square"></a>
+  <a href="#platform-support"><img alt="works on: Windows | Linux" src="https://img.shields.io/badge/works%20on-Windows%20%7C%20Linux-8C1D33?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/Python-2A2E35?style=for-the-badge&logo=python&logoColor=ECE7DC"></a>
+  <a href="https://github.com/giampaolo/psutil"><img alt="psutil" src="https://img.shields.io/badge/psutil-2A2E35?style=for-the-badge"></a>
+  <img alt="Hand-written ANSI" src="https://img.shields.io/badge/Hand--written%20ANSI-2A2E35?style=for-the-badge">
+  <a href="https://git-scm.com/docs/git-worktree"><img alt="Git worktrees" src="https://img.shields.io/badge/Git%20worktrees-2A2E35?style=for-the-badge&logo=git&logoColor=ECE7DC"></a>
+  <a href="https://cli.github.com"><img alt="GitHub CLI" src="https://img.shields.io/badge/GitHub%20CLI-2A2E35?style=for-the-badge&logo=github&logoColor=ECE7DC"></a>
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#views-and-keys">Views and keys</a> ·
+  <a href="#platform-support">Platform support</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+<p align="center">
+  <b>English</b> · <a href="#español">Español</a>
+</p>
 
 A live sidebar for [Herdr](https://herdr.dev): see what every agent is costing your machine, which dev servers are listening, and which git worktrees are being worked on — without leaving the terminal.
 
