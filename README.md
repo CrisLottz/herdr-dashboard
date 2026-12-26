@@ -232,6 +232,28 @@ python bootstrap.py --install
 
 To support another OS's GPU or temperatures, add `hdash/system/<os>.py` with the four methods described in `hdash/system/__init__.py`.
 
+## More projects
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://github.com/CrisLottz/herdr-tasks"><img src="https://raw.githubusercontent.com/CrisLottz/herdr-tasks/main/docs/brand/herdr-tasks_social_preview.jpg" alt="herdr-tasks"></a><br>
+      <a href="https://github.com/CrisLottz/herdr-tasks"><b>herdr-tasks</b></a><br>
+      A Herdr plugin: your open Markdown tasks, always on screen and in your order.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/CrisLottz/wayfinder"><img src="https://raw.githubusercontent.com/CrisLottz/wayfinder/main/docs/brand/wayfinder_social_preview.jpg" alt="Wayfinder"></a><br>
+      <a href="https://github.com/CrisLottz/wayfinder"><b>Wayfinder</b></a><br>
+      A local voice agent for Windows: ask it where something is and it shows you.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://github.com/CrisLottz/vaultscapes"><img src="https://raw.githubusercontent.com/CrisLottz/vaultscapes/main/docs/brand/vaultscapes_social_preview.jpg" alt="Vaultscapes"></a><br>
+      <a href="https://github.com/CrisLottz/vaultscapes"><b>Vaultscapes</b></a><br>
+      Your Obsidian vault as a galaxy, a brain or a synoptic chart.
+    </td>
+  </tr>
+</table>
+
 ## License
 
 MIT
