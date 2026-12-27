@@ -5,6 +5,7 @@ Versions are `MAJOR.MINOR.PATCH`, newest first. The commits hold the detail.
 ## Unreleased
 
 - The sidebar and the strip come back by themselves after Herdr restarts (#2).
+- GPU usage on Windows counts every engine, so local AI models and other compute work show up; before, only the 3D engine did (#6).
 - The README opens with the project's logo, badges and links, and the repo has its own logo and social preview card.
 
 ## 0.2.0 — 2026-11-05 · herdr-dashboard

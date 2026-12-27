@@ -21,6 +21,20 @@ LHM_URL = os.environ.get("HDASH_LHM_URL", "http://localhost:8085/data.json")
 DISPLAY_CLASS = r"SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}"
 
 
+def busiest_engine(samples):
+    """GPU usage in % from {"pid_…_luid_…_phys_N_eng_N_engtype_X": percent}.
+
+    A GPU has several engines (3D, compute, copy, video…) and the set depends on
+    the vendor and the driver: games load 3D, local AI models load compute. Add
+    up the processes of each physical engine and take the busiest one, as Task
+    Manager does. Adding the engines together could go past 100 %."""
+    engines = {}
+    for instance, percent in samples.items():
+        engine = re.sub(r"^pid_\d+_", "", instance)
+        engines[engine] = engines.get(engine, 0.0) + percent
+    return min(max(engines.values(), default=0.0), 100.0)
+
+
 def gpu_info():
     """(name, total VRAM in bytes) of the adapter with the most VRAM.
     Walk every subkey because the GPU is not always under '0000'."""
@@ -101,8 +115,8 @@ class Backend:
         self.query = win32pdh.OpenQuery()
         add = lambda path: win32pdh.AddEnglishCounter(self.query, path)
         # Wildcard counters: PDH picks up new processes on its own. One instance
-        # per (process, engine); the 3D engine is what Task Manager calls "GPU".
-        self.engine = add(r"\GPU Engine(*engtype_3D)\Utilization Percentage")
+        # per (process, engine): see busiest_engine().
+        self.engine = add(r"\GPU Engine(*)\Utilization Percentage")
         self.vram = add(r"\GPU Adapter Memory(*)\Dedicated Usage")
         self.disk_idle = add(r"\PhysicalDisk(_Total)\% Idle Time")
         win32pdh.CollectQueryData(self.query)  # baseline for rate counters
@@ -111,11 +125,12 @@ class Backend:
         self._gpu = self._busy = None
         self._last_collect = 0.0
 
-    def _sum(self, counter):
+    @staticmethod
+    def _samples(counter):
         try:
-            return sum(win32pdh.GetFormattedCounterArray(counter, win32pdh.PDH_FMT_DOUBLE).values())
+            return win32pdh.GetFormattedCounterArray(counter, win32pdh.PDH_FMT_DOUBLE)
         except win32pdh.error:
-            return 0.0  # no instances yet
+            return {}  # no instances yet
 
     def _collect(self):
         # gpu() and disk_busy() are both called each sample; collect PDH only once.
@@ -124,7 +139,8 @@ class Backend:
             return
         self._last_collect = now
         win32pdh.CollectQueryData(self.query)
-        self._gpu = (min(self._sum(self.engine), 100.0), self._sum(self.vram), self.vram_total, self.name)
+        self._gpu = (busiest_engine(self._samples(self.engine)), sum(self._samples(self.vram).values()),
+                     self.vram_total, self.name)
         try:
             _, idle = win32pdh.GetFormattedCounterValue(self.disk_idle, win32pdh.PDH_FMT_DOUBLE)
             self._busy = max(0.0, min(100.0, 100.0 - idle))
